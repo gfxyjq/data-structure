@@ -1,0 +1,142 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{geometry, CJKutf8}
+\usepackage{listings}
+\geometry{margin=1.5cm, vmargin={0pt,1cm}}
+\setlength{\topmargin}{-1cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\textheight}{25.3cm}
+
+% useful packages.
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{layout}
+\usepackage{listings}
+\usepackage{float, caption}
+
+\lstset{
+    basicstyle=\ttfamily, basewidth=0.5em
+}
+
+% some common command
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\difFrac}[2]{\frac{\dif #1}{\dif #2}}
+\newcommand{\pdfFrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\OFL}{\mathrm{OFL}}
+\newcommand{\UFL}{\mathrm{UFL}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\op}{\odot}
+\newcommand{\Eabs}{E_{\mathrm{abs}}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{翟国庆, 3230104912}
+\chead{数据结构与算法第四次作业}
+\rhead{Oct.21th, 2024}
+
+\section{测试程序的设计思路}
+
+首先由List.h代码内容可知，List类中有以下功能：
+
+List(): 默认构造函数，初始化一个空的双向链表。
+
+List(std::initializer\_list<Object> il): 列表初始化构造函数，从一个初始化列表创建链表。
+
+List(const List \&rhs): 拷贝构造函数，复制另一个链表的内容。
+
+\textasciitilde List(): 析构函数，释放链表中的所有节点。
+
+List \&operator=(List copy): 赋值运算符，使用copy-and-swap技术。
+
+List(List \&\&rhs): 移动构造函数，将一个右值引用的链表数据移动到另一个链表中。
+
+iterator begin(): 返回一个指向链表第一个元素的迭代器。
+
+cons\_iterator begin() const: 返回一个指向链表第一个元素的只读迭代器。
+
+iterator end(): 返回一个指向链表最后一个元素之后的迭代器。
+
+const\_iterator end() const: 返回一个指向链表最后一个元素之后的只读迭代器。
+
+int size() const: 返回链表中数据节点的总数。
+
+bool empty() const: 判断链表是否为空。
+
+Object \&front(): 返回链表中第一个数据节点的数据。
+
+const Object \&front() const: 返回链表中第一个数据节点的只读数据。
+
+Object \&back(): 返回链表中最后一个数据节点的数据。
+
+const Object \&back() const: 返回链表中最后一个数据节点的只读数据。
+
+void push\_front(const Object \&x): 在链表头部插入一个左值数据节点。
+
+void push\_front(Object \&\&x): 在链表头部插入一个右值数据节点。
+
+void push\_back(const Object \&x): 在链表尾部插入一个左值数据节点。
+
+void push\_back(Object \&\&x): 在链表尾部插入一个右值数据节点。
+
+iterator insert(iterator itr, const Object \&x): 在指定位置插入一个左值数据节点。
+
+iterator insert(iterator itr, Object \&\&x): 在指定位置插入一个右值数据节点。
+
+void pop\_front(): 删除链表的第一个数据节点。
+
+void pop\_back(): 删除链表的最后一个数据节点。
+
+iterator erase(iterator itr): 删除指定位置的数据节点。
+
+iterator erase(iterator from, iterator to): 删除指定范围内的数据节点。
+
+void clear(): 清空链表中的所有数据节点。
+
+void init(): 初始化链表，构建一个空表，设置头尾哨兵节点。
+
+在测试程序中，我先创建了List对象，并对它们执行了各种操作，包括构造、拷贝、移动、插入、删除、清空和迭代。它还打印了链表的内容，以验证操作的正确性。
+
+\section{测试的结果}
+
+在List.cpp中，我首先创建了一个链表，进行构造和赋值，链表通过列表初始化构造函数正确地创建了包含元素1, 2, 3, 4, 5的链表。
+
+size()函数正确返回了链表的大小为5。empty()函数正确返回false，表明链表非空。front()函数正确返回了链表的第一个元素1。back()函数正确返回了链表的最后一个元素5。
+
+push\_front和push\_back函数正确地在链表的头部和尾部插入了元素10和20。insert函数正确地在链表中间位置插入了元素15。pop\_front和pop\_back函数正确地从链表的头部和尾部删除了元素。erase函数正确地从链表中删除了中间位置的元素。
+
+迭代器的自增操作正确地移动到了下一个元素，打印出了2。迭代器的自减操作正确地移动到了上一个元素，打印出了15。
+
+同时还进行了字符串类型测试，链表能够正确处理非整数类型的数据，如std::string类型。拷贝赋值和移动赋值操作后，链表的内容保持不变，表明这些操作正确地处理了字符串类型的数据。
+
+但是在测试clear函数时出现了错误，执行clear()函数后出现了段错误。将clear()函数置于测试程序结尾，测试结果恢复正常。
+
+我用 valgrind 进行测试，发现没有发生内存泄露。
+
+\section{bug报告}
+
+我发现了一个 bug，触发条件如下：
+
+\begin{enumerate}
+    \item 首先clear()函数后提示出现了段错误（核心已转储）。
+    \item 然后注释掉clear()函数，或者将clear()函数置于测试程序结尾。
+    \item 此时发现未出现异常。
+\end{enumerate}
+
+据我分析，这可能是因为在clear()函数中，虽然链表的内容被删除，但是头尾哨兵节点没有被正确处理，导致后续操作试图访问已经被释放的内存。
+或者迭代器操作可能在链表被清空后仍然试图访问链表中的元素，导致非法内存访问。但具体原因仍不是很清楚。
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
