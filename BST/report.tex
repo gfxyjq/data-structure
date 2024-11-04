@@ -1,0 +1,129 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{geometry, CJKutf8}
+\usepackage{listings}
+\geometry{margin=1.5cm, vmargin={0pt,1cm}}
+\setlength{\topmargin}{-1cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\textheight}{25.3cm}
+
+% useful packages.
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{layout}
+\usepackage{listings}
+\usepackage{float, caption}
+
+\lstset{
+    basicstyle=\ttfamily, basewidth=0.5em
+}
+
+% some common command
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\difFrac}[2]{\frac{\dif #1}{\dif #2}}
+\newcommand{\pdfFrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\OFL}{\mathrm{OFL}}
+\newcommand{\UFL}{\mathrm{UFL}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\op}{\odot}
+\newcommand{\Eabs}{E_{\mathrm{abs}}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{翟国庆, 3230104912}
+\chead{数据结构与算法第五次作业}
+\rhead{Nov.4th, 2024}
+
+\section{remove函数修改的实现}
+课本提供的remove复制了t->element，接下去递归remove(t->element, t->right)更是有重复操作出现，这样的方式实现效率过低，因此需要修改。
+考虑修改指针和节点替换的方式实现删除，首先，我们需要detachMin函数来获取并删除最小的节点，如果要删除的节点为空，直接返回，因为没有节点可以删除。
+接下来通过递归查找找到待删节点，接下来会出现以下情况：
+
+情况1：如果节点没有左子节点，那么它的右子节点（如果有的话）将接替它的位置，然后删除原节点。
+
+情况2：如果节点没有右子节点，那么它的左子节点将接替它的位置，然后删除原节点。
+
+情况3：删除有两个子节点的节点：删除这样的节点时，需要寻找一个合适的替代节点，即后继节点，来保持树的结构和性质。
+首先调用 detachMin 函数找到右子树中的最小节点，然后将这个后继节点的右子树和左子树分别赋值给要删除节点的右子树和左子树，这样后继节点就完全接管了要删除节点的所有子树。
+最后，更新要删除节点的指针为后继节点，从而要删除的节点的值被后继节点的值所替代，完成了删除操作。
+
+通过这种方式，remove函数的效率得到了提升，特别是在处理有两个子节点的节点时，避免了重复的递归操作，实现了高效的删除操作。
+
+\section{测试程序的设计思路}
+
+本测试程序旨在验证 BinarySearchTree 类的 remove 方法的功能正确性。remove 方法用于从二叉搜索树中移除指定的元素。测试程序设计了以下几个测试用例：
+\begin{enumerate}
+    \item 测试插入功能：首先，插入一系列元素以构建一个初始的二叉搜索树，确保树的结构是正确的。
+    \item 测试删除叶子节点：移除一个没有子节点的节点（叶子节点），即节点 20。
+    \item 测试删除有一个子节点的节点：移除一个有一个子节点的节点，即节点 30。
+    \item 测试删除有两个子节点的节点：移除一个有两个子节点的节点，即节点 50。
+    \item 测试删除最大节点：移除树中的最大元素，即节点 80。
+    \item 测试删除最小节点：移除树中的最小元素，即节点 40。
+    \item 测试删除不存在的元素：尝试移除一个不存在的元素（节点 100），验证树的结构是否保持不变。
+    \item 测试清空树：清空树中的所有元素，验证树是否变为空。
+\end{enumerate}
+每个测试用例之后，都会打印当前树的结构，以便于观察remove的效果。
+
+\section{测试结果}
+以下为程序运行后的输出结果：
+\begin{lstlisting}
+    Initial Tree:
+    20
+    30
+    40
+    50
+    60
+    70
+    80
+    Removing leaf node 20...
+    30
+    40
+    50
+    60
+    70
+    80
+    Removing node with one child 30...
+    40
+    50
+    60
+    70
+    80
+    Removing node with two children 50...
+    40
+    60
+    70
+    80
+    Removing maximum element 80...
+    40
+    60
+    70
+    Removing minimum element 40...
+    60
+    70
+    Attempting to remove non-existent element 100...
+    60
+    70
+    Removing all remaining elements...
+    Empty tree
+\end{lstlisting}
+
+\section{结论}
+根据测试程序的实际输出结果，BinarySearchTree 类的 remove 方法在所有测试用例中均表现正确，
+能够正确地从二叉搜索树中移除指定的元素，并保持树的结构不变。测试覆盖了叶子节点、单子节点节点、双子节点节点、最大节点和
+最小节点的删除情况，以及尝试删除不存在的元素和清空树的情况。所有测试用例均通过了验证，表明 remove 方法的功能实现是正确的。
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
