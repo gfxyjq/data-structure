@@ -1,0 +1,70 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{geometry, CJKutf8}
+\usepackage{listings}
+\geometry{margin=1.5cm, vmargin={0pt,1cm}}
+\setlength{\topmargin}{-1cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\textheight}{25.3cm}
+
+% useful packages.
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{layout}
+\usepackage{listings}
+\usepackage{float, caption}
+
+\lstset{
+    basicstyle=\ttfamily, basewidth=0.5em
+}
+
+% some common command
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\difFrac}[2]{\frac{\dif #1}{\dif #2}}
+\newcommand{\pdfFrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\OFL}{\mathrm{OFL}}
+\newcommand{\UFL}{\mathrm{UFL}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\op}{\odot}
+\newcommand{\Eabs}{E_{\mathrm{abs}}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{翟国庆, 3230104912}
+\chead{数据结构与算法第六次作业}
+\rhead{Nov.11th, 2024}
+
+\section{辅助方法}
+为确保程序的正确修改，需要添加一定的辅助函数：
+
+height()：获取节点的高度。
+
+max()：返回两个值中较大的一个。
+
+rotateRight() 和 rotateLeft()：执行树的旋转操作，用于维护树的平衡。
+
+balance()：平衡节点，确保树保持平衡。
+
+updateHeight()：更新节点的高度。
+
+\section{remove函数实现}
+关于remove函数查找并删除数据的方法与上次作业一致。
+删除节点后，remove 函数会更新当前节点（或替换节点）的高度，并调用 balance 函数来保持树的平衡。balance 函数会检查树的平衡，并在必要时执行旋转操作。
+其中，detachMin 函数用于从某个子树中移除最小元素，并返回该最小元素节点的指针。在删除节点后，需要更新当前节点的高度，并尝试平衡树，以维护二叉搜索树的性质。
+
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
