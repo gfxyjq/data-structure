@@ -1,0 +1,77 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{geometry, CJKutf8}
+\usepackage{listings}
+\usepackage{booktabs}
+\geometry{margin=1.5cm, vmargin={0pt,1cm}}
+\setlength{\topmargin}{-1cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\textheight}{25.3cm}
+
+% useful packages.
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{layout}
+\usepackage{listings}
+\usepackage{float, caption}
+
+\lstset{
+    basicstyle=\ttfamily, basewidth=0.5em
+}
+
+% some common command
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\difFrac}[2]{\frac{\dif #1}{\dif #2}}
+\newcommand{\pdfFrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\OFL}{\mathrm{OFL}}
+\newcommand{\UFL}{\mathrm{UFL}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\op}{\odot}
+\newcommand{\Eabs}{E_{\mathrm{abs}}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{翟国庆, 3230104912}
+\chead{数据结构与算法第七次作业}
+\rhead{Dec.2nd, 2024}
+
+\section{设计思路}
+堆排序是指利用堆这种数据结构所设计的一种排序算法。堆是一个近似完全二叉树的结构，满足堆积的性质：即子结点的键值或索引总是小于（或者大于）它的父节点。
+我们可以利用最大堆来完成升序排序，假设有vector类型的数据需要排序，首先应将其转化为最大堆，这通过STL algorithm中的make\_heap函数来实现。
+按照排序算法，为节约效率，我们只需一个数据类型的数据即可完成排序。若有n个数据，我们需要将这n个数据中的最大数找出并置于末尾，pop\_heap函数即可实现这一功能，
+再处理剩下的n-1个数据，依次进行直至排序完成。
+
+\section{测试流程}
+对于自行设计的排序程序，需要用check函数来检测每一次排序的正确性。同时我设计了使用std::sort\_heap的函数和
+分别生成随机序列、有序序列、逆序序列、部分元素重复序列的函数,以及对不同测试情况适用的测试函数作为辅助函数。其中用chrono进行计时，
+以此将自行设计的HeapSort()与std::sort\_heap()进行效率对比。
+
+\section{测试结果}
+经过多次测试，取平均值得到以下结果：
+
+\begin{tabular}{lcc}
+    \toprule
+     & \textbf{my heapsort time} & \textbf{std::sort\_heap time} \\
+    \midrule
+    random sequence & 278ms & 283ms \\
+    ordered sequence & 150ms & 141ms \\
+    reverse sequence & 154ms & 149ms \\
+    repetitive sequence & 243ms & 232ms \\
+    \bottomrule
+    \end{tabular}
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
