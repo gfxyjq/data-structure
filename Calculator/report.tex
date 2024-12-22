@@ -1,0 +1,78 @@
+\documentclass[UTF8]{ctexart}
+\usepackage{geometry, CJKutf8}
+\usepackage{listings}
+\usepackage{booktabs}
+\geometry{margin=1.5cm, vmargin={0pt,1cm}}
+\setlength{\topmargin}{-1cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\textheight}{25.3cm}
+
+% useful packages.
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{layout}
+\usepackage{listings}
+\usepackage{float, caption}
+
+\lstset{
+    basicstyle=\ttfamily, basewidth=0.5em
+}
+
+% some common command
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\difFrac}[2]{\frac{\dif #1}{\dif #2}}
+\newcommand{\pdfFrac}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\OFL}{\mathrm{OFL}}
+\newcommand{\UFL}{\mathrm{UFL}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\op}{\odot}
+\newcommand{\Eabs}{E_{\mathrm{abs}}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{翟国庆, 3230104912}
+\chead{数据结构与算法项目作业：四则混合运算器}
+\rhead{Dec.21st, 2024}
+
+\section{设计思路}
+一个四则混合运算式，由操作数和操作符组成，计算机执行运算时，一步处理两个操作数(a,b)和一个操作符(op)。通过计算机实现四则混合运算，我们
+需要按优先级逐步执行运算，这可以通过堆栈来实现。
+\subsection{计算顺序}
+由于不同的运算符有不同的优先级，设计getPrecedence函数来获取运算符的优先级，若用1，2分别代表低优先级和高优先级，则加(+)、减(-)优先级
+为1，乘(*)、除(/)的优先级为2，这方便在运算操作中判断正确的计算顺序。
+
+括号(())对计算顺序也有影响，在实际操作中，若表达式合法，通过“左括号入栈”的方式，每次有右括号出现时，都能找到对应的左括号，进而优先实现
+这组括号内部的运算，这种方式也适用于多重括号。
+\subsection{计算过程}
+首先设计了必要的辅助函数：对于用户输入的字符串，isNum,isOp函数可以判断其中字符的性质。isValid,isMatched函数可以检查字符的合法性和
+括号的匹配性。applyOperator是一个包括加减乘除运算的基本运算函数（除数不为0，否则表达式不合法）。
+同时构建两个栈：数值栈和运算符栈。接下来，遍历表达式中的每个字符，若字符是数字或者小数点，通过构造字符串number且转换成double数据，拼
+接成完整的数字并入栈，若字符为括号，通过“左括号入栈，右括号出栈”得到括号内结果并将数据压入栈。若字符为运算符，在当前运算符优先级小于等于
+栈顶运算符优先级时执行一次运算并将结果入栈，否则直接将该运算符压入运算符栈中。如果循环结束后还有未处理的数字，则对其进行处理，通过这样的
+流程，最终留在数值栈顶的数据即为运算式的运算结果。
+\subsection{非法表达式}
+对于括号不匹配、表达式出现非法字符以及除数是0的情况，通过前面的设计思路已经能够判断非法。isNum函数特别检查了小数点的合法性。对于判断
+运算符连续使用的错误，可以使用使用lastWasOp变量来标记上一个字符是否是运算符，在负号已被特殊标记的情况下，可以检查出运算符连续使用的错误。
+
+\section{测试结果}
+设计必要的测试函数和输入输出函数，对于包括有限位小数的四则运算的测试结果一切正常。进一步地，在isNum函数中，特别添加exponentFound来
+处理用科学计数法表示的数，并利用到之前提到的lastWasOp变量，则可以在evaluateExpression函数中处理负数和科学计数法的情况，从而使设计
+的四则混合运算器更加完善。（程序中使用的std::stod函数能够将科学计数法转化为double类型的数据，但指数部分应为整数，若为小数自动向下取整）
+通过添加测试样例，得到的测试结果也一切正常。
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
